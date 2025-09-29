@@ -3,87 +3,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Links de Vídeos Religiosos</title>
+    <title>Preparação para a Santa Missa</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
             margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
-        }
-        header {
-            background-color: #4CAF50;
-            color: white;
-            text-align: center;
-            padding: 10px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: white;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        h2 {
-            text-align: center;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: #333;
+            line-height: 1.6;
         }
-        .video-link {
-            margin: 10px 0;
-            background-color: #f0f0f0;
-            padding: 10px;
-            border-radius: 5px;
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
         }
-        .video-link a {
-            text-decoration: none;
-            color: #4CAF50;
-            font-size: 18px;
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #8B4513;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .cross-icon {
+            font-size: 3rem;
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: #8B4513;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #DAA520;
+            padding-bottom: 10px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
             display: block;
-            padding: 5px;
-            border-radius: 5px;
         }
-        .video-link a:hover {
-            background-color: #e7e7e7;
+
+        .preparation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .preparation-list li {
+            background: #f8f9fa;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #DAA520;
+            transition: background 0.3s ease;
+        }
+
+        .preparation-list li:hover {
+            background: #e9ecef;
+        }
+
+        .prayer-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .prayer-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #555;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #DAA520;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #A0522D, #8B4513);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .schedule-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .schedule-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #DAA520;
+        }
+
+        .time {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-
-    <header>
-        <h1>Links de Vídeos Religiosos</h1>
-    </header>
-
     <div class="container">
-        <h2>Assista aos vídeos abaixo:</h2>
+        <header>
+            <div class="cross-icon">✝</div>
+            <h1>Preparação para a Santa Missa</h1>
+            <p class="subtitle">"Vinde a mim, todos vós que estais cansados e sobrecarregados"</p>
+        </header>
 
-        <div class="video-link">
-            <a href="https://www.youtube.com/live/ef6uwtiL-Bk?si=Di03pRdHvkCOLGOC" target="_blank">Missa</a>
+        <div class="main-content">
+            <div class="card">
+                <span class="card-icon">🙏</span>
+                <h2>Preparação Espiritual</h2>
+                <ul class="preparation-list">
+                    <li><strong>Exame de Consciência:</strong> Reflita sobre seus atos e pensamentos da semana</li>
+                    <li><strong>Oração Pessoal:</strong> Dedique alguns minutos para conversar com Deus</li>
+                    <li><strong>Leitura das Escrituras:</strong> Leia as leituras do dia antecipadamente</li>
+                    <li><strong>Jejum Eucarístico:</strong> Abstenha-se de alimentos 1 hora antes da comunhão</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">👔</span>
+                <h2>Preparação Externa</h2>
+                <ul class="preparation-list">
+                    <li><strong>Vestimenta Adequada:</strong> Use roupas respeitosas e modestas</li>
+                    <li><strong>Pontualidade:</strong> Chegue alguns minutos antes do início</li>
+                    <li><strong>Silêncio:</strong> Mantenha um ambiente de recolhimento</li>
+                    <li><strong>Dispositivos:</strong> Desligue ou silencie celulares e aparelhos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">📖</span>
+                <h2>Durante a Missa</h2>
+                <ul class="preparation-list">
+                    <li><strong>Participação Ativa:</strong> Responda às orações e cante os hinos</li>
+                    <li><strong>Atenção:</strong> Concentre-se na homilia e nas leituras</li>
+                    <li><strong>Reverência:</strong> Mantenha postura respeitosa durante toda a celebração</li>
+                    <li><strong>Comunhão:</strong> Receba o Corpo de Cristo com fé e devoção</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="video-link">
-            <a href="https://www.youtube.com/live/069K3YkQPQQ?si=wPo6RnA2ybG5eJt_" target="_blank">Santo Rosário da Madrugada (1)</a>
+        <div class="prayer-section">
+            <h2>🕊️ Oração de Preparação</h2>
+            <div class="prayer-text">
+                "Senhor Jesus, preparo meu coração para receber-Vos na Santa Eucaristia. 
+                Purificai minha alma de todo pecado e enchei-me de Vossa graça. 
+                Que eu possa participar dignamente deste santo sacrifício e 
+                sair fortalecido para viver segundo Vossa vontade. Amém."
+            </div>
+            <button class="btn" onclick="showPrayer()">Mais Orações</button>
         </div>
 
-        <div class="video-link">
-            <a href="https://www.youtube.com/live/YBroUCkZu4c?si=ZKruH2qGnKgnk_xW" target="_blank">Santo Rosário da Madrugada (2)</a>
+        <div class="schedule-section">
+            <h2>⏰ Horários das Missas</h2>
+            <div class="schedule-grid">
+                <div class="schedule-item">
+                    <div class="time">Domingo</div>
+                    <div>7h00 • 9h00 • 19h00</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">Segunda a Sexta</div>
+                    <div>7h00 • 18h30</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">Sábado</div>
+                    <div>7h00 • 19h00</div>
+                </div>
+                <div class="schedule-item">
+                    <div class="time">Feriados</div>
+                    <div>8h00 • 10h00 • 18h00</div>
+                </div>
+            </div>
         </div>
 
-        <div class="video-link">
-            <a href="https://youtu.be/j6ZFYrOpr3I?si=1nl62Ai9r-1uuDod" target="_blank">Pregação</a>
-        </div>
-
-        <div class="video-link">
-            <a href="https://youtu.be/XIxcRuYU07k?si=WSKmL-SrrVMlgbWR" target="_blank">Catequista Brasil</a>
-        </div>
-
-        <div class="video-link">
-            <a href="https://youtu.be/lXSZn71C9zU?si=hJUFq8oqb0uaT8OF" target="_blank">Música (1)</a>
-        </div>
-
-        <div class="video-link">
-            <a href="https://youtu.be/CPFYqt7JOU4?si=6xc3Fe4sUTaWQ1CS" target="_blank">Música (2)</a>
-        </div>
+        <footer>
+            <h3>✝️ Paróquia São José</h3>
+            <p>Venha participar conosco da celebração da Santa Missa</p>
+            <p><em>"Fazei isto em memória de mim" - Lucas 22:19</em></p>
+        </footer>
     </div>
 
-</body>
+    <script>
+        function showPrayer() {
+            const prayers = [
+                "Ó Jesus, que no Santíssimo Sacramento do altar quisestes permanecer conosco até o fim dos tempos, concedei-nos a graça de Vos adorarmos com fé viva, esperança firme e ardente caridade.",
+                "Senhor, não sou digno de que entreis em minha morada, mas dizei uma só palavra e serei salvo.",
+                "Ó Maria, Mãe da Eucaristia, rogai por nós para que possamos receber dignamente vosso Filho Jesus na Santa Comunhão."
+            ];
+            
+            const randomPrayer = prayers[Math.floor(Math.random() * prayers.length)];
+            
+            const prayerElement = document.querySelector('.prayer-text');
+            prayerElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                prayerElement.textContent = `"${randomPrayer}"`;
+                prayerElement.style.opacity = '1';
+            }, 300);
+        }
+
+        // Adiciona efeito suave de transição
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986c8ed2454b5446',t:'MTc1OTE2MDIwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
